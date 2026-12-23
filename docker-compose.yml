@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: createverse
+      POSTGRES_USER: createverse
+      POSTGRES_PASSWORD: createverse-local-only
+    ports:
+      - "5432:5432"
+    volumes:
+      - createverse-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U createverse -d createverse"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  createverse-postgres:
